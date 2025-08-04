@@ -1,0 +1,144 @@
+<div class="h-[100vh] w-full p-10">
+  <!-- FILTER + SORT -->
+  <div class="mb-6 flex items-center gap-4 flex-wrap">
+    <div class="mb-6 flex items-center gap-4 flex-wrap">
+      <!-- Search -->
+      <div class="relative w-[300px] transition-all">
+        <i class="fa-solid fa-magnifying-glass absolute left-[12px] top-[50%] translate-y-[-50%] text-green-700"></i>
+        <input
+          [(ngModel)]="params.searchKeyword"
+          (input)="applyFilterSort()"
+          class="h-[40px] bg-white border-2 border-green-600 focus:border-green-800 focus:ring-2 focus:ring-green-300 transition-all duration-200 w-full pr-2 pl-8 rounded-xl outline-none shadow-sm focus:shadow-md"
+          placeholder="Tìm kiếm tên hoặc username"
+        />
+      </div>
+    
+      <!-- Status Filter -->
+      <div class="relative">
+        <select
+          [(ngModel)]="params.statusFilter"
+          (change)="applyFilterSort()"
+          class="h-[40px] min-w-[180px] bg-white border border-green-600 rounded-lg px-3 text-[14px] outline-none focus:ring-2 focus:ring-green-300 focus:border-green-800 shadow-sm hover:shadow-md transition-all duration-200">
+          <option value="">Tất cả trạng thái</option>
+          <option value="active">Hoạt động</option>
+          <option value="inactive">Vô hiệu hoá</option>
+        </select>
+      </div>
+    
+      <!-- Role Filter -->
+      <div class="relative">
+        <select
+          [(ngModel)]="params.roleFilter"
+          (change)="applyFilterSort()"
+          class="h-[40px] min-w-[160px] bg-white border border-green-600 rounded-lg px-3 text-[14px] outline-none focus:ring-2 focus:ring-green-300 focus:border-green-800 shadow-sm hover:shadow-md transition-all duration-200">
+          <option value="">Tất cả chức vụ</option>
+          <option value="Owner">Chủ sân</option>
+          <option value="Customer">Khách hàng</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div [style.height]="maxheight ? maxheight : '450px'" class="mt-[10px] w-full overflow-x-auto overflow-y-auto">
+      <table class="text-[13px] font-normal w-full relative">
+        <thead class="bg-[#96E6A1] text-center sticky top-0 z-10 text-[14px] text-black font-semibold">
+          <tr class="*:py-3 *:px-2">
+            <!-- Sort by name -->
+            <th class="cursor-pointer select-none" (click)="toggleSort('name')">
+              <div class="flex items-center justify-center gap-[6px]">
+                <span>Họ và tên</span>
+                <div class="flex flex-col leading-none text-[10px]">
+                  <span
+                    class="transition duration-150"
+                    [ngClass]="{ 'text-black font-bold': params.sortBy === 'name_asc', 'text-gray-400': params.sortBy !== 'name_asc' }"
+                  >▲</span>
+                  <span
+                    class="transition duration-150"
+                    [ngClass]="{ 'text-black font-bold': params.sortBy === 'name_desc', 'text-gray-400': params.sortBy !== 'name_desc' }"
+                  >▼</span>
+                </div>
+              </div>
+            </th>
+        
+            <th>Username</th>
+            <th>SĐT</th>
+            <th>Email</th>
+        
+            <!-- Sort by role -->
+            <th class="cursor-pointer select-none" (click)="toggleSort('role')">
+              <div class="flex items-center justify-center gap-[6px]">
+                <span>Chức vụ</span>
+                <div class="flex flex-col leading-none text-[10px]">
+                  <span
+                    class="transition duration-150"
+                    [ngClass]="{ 'text-black font-bold': params.sortBy === 'role_asc', 'text-gray-400': params.sortBy !== 'role_asc' }"
+                  >▲</span>
+                  <span
+                    class="transition duration-150"
+                    [ngClass]="{ 'text-black font-bold': params.sortBy === 'role_desc', 'text-gray-400': params.sortBy !== 'role_desc' }"
+                  >▼</span>
+                </div>
+              </div>
+            </th>
+        
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        
+        <tbody *ngIf="!isLoading; else loadingTpl">
+          <tr *ngIf="listUserManagements.length === 0">
+            <td colspan="6" class="text-center py-5 text-gray-500">Danh sách trống</td>
+          </tr>
+          <tr class="*:py-4 *:text-center border-b px-2 h-[60px]" *ngFor="let item of listUserManagements">
+            <td (click)="viewDetail(item?.id)" class="px-2 hover:text-primary hover:scale-105 cursor-pointer">
+              {{ item?.fullName }}
+            </td>
+            <td (click)="viewDetail(item?.id)" class="px-2 hover:text-primary hover:scale-105 cursor-pointer">
+              {{ item?.username }}
+            </td>
+            <td>{{ item?.phone }}</td>
+            <td>{{ item?.email }}</td>
+            <td>{{ item?.role }}</td>
+            <td class="flex justify-center" (click)="openDisablePopup(item?.id, item?.username, item?.isActive)">
+              <div
+                class="w-fit px-2 py-[6px] cursor-pointer border border-solid rounded-lg leading-[100%] text-[13px]"
+                [ngClass]="{
+                  'bg-green-500 border-[#00B087] text-white': item.isActive === true,
+                  'bg-[#FFD6D6] border-[#DF0404] text-[#DF0404]': item.isActive === false
+                }"
+              >
+                {{ item.isActive ? 'Hoạt động' : 'Vô hiệu hoá' }}
+              </div>
+            </td>
+          </tr>
+        </tbody>
+
+        <ng-template #loadingTpl>
+          <tr>
+            <td colspan="6" class="py-8 text-center">
+              <nz-spin nzSize="large"></nz-spin>
+            </td>
+          </tr>
+        </ng-template>
+      </table>
+    </div>
+
+    <div class="float-right w-fit pb-6">
+      <app-pagi
+        [totalCount]="totalCount"
+        [page]="params.page"
+        [pageSize]="params.pageSize"
+        (PageEvent)="changePage($event)"
+        (PageSizeEvent)="changePageSize($event)">
+      </app-pagi>
+    </div>
+  </div>
+</div>
+
+<app-account-disable
+  [isVisible]="isVisible"
+  [nameManagement]="nameManagement"
+  [idManagement]="idManagement"
+  (changeVisibleDelete)="handleChangeVisible($event)">
+</app-account-disable>

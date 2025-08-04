@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+.menu-item {
+  font-size: 14px;
+  margin-top: 10px;
+  color: white;
+}
+.icon {
+  height: fit-content;
+}
+.logoutBTN {
+  &:hover {
+    span {
+      color: red;
+    }
+  }
+}
+
+::ng-deep.ant-layout-sider-children {
+  padding-bottom: 50px;
+  overflow-y: auto;
+
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:host {
+  font-family: 'Inter', sans-serif;
+  color: #1f2a44;
+}
+
+.footer-container {
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+
+  .footer-section {
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .footer-logo {
+    max-width: 112px; /* Giữ kích thước logo gọn */
+    height: auto;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .footer-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #22c55e; /* Xanh lá cho tiêu đề */
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #16a34a;
+    }
+  }
+
+  .footer-text {
+    font-size: 14px;
+    color: #6b7280;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #22c55e; /* Xanh lá khi hover */
+      text-decoration: underline;
+    }
+  }
+
+  .footer-icon {
+    max-width: 160px; /* Giữ icon gọn */
+    height: auto;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    padding: 24px 16px;
+    height: auto;
+
+    .footer-section {
+      margin-bottom: 24px;
+    }
+
+    .footer-icon {
+      position: static;
+      margin-top: 16px;
+      max-width: 120px;
+    }
+  }
+}

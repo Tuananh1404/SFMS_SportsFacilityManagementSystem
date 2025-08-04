@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:host {
+  font-family: 'Inter', sans-serif;
+  color: #1f2a44;
+}
+
+.bg-gray-50 {
+  background: #f3f4f6;
+  min-height: 100vh;
+}
+
+.text-green-600 {
+  color: #22c55e;
+}
+
+.detail-card {
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #1f2a44;
+
+    strong {
+      font-weight: 500;
+      color: #1f2a44;
+      display: inline-block;
+      min-width: 100px;
+    }
+  }
+.payment-img {
+    max-width: 100%; /* Đảm bảo không vượt quá khung */
+    max-height: 128px; /* Thu nhỏ chiều cao */
+    width: auto; /* Giữ tỷ lệ ảnh */
+    height: auto; /* Giữ tỷ lệ ảnh */
+    object-fit: contain; /* Không bị méo, giữ nguyên tỷ lệ */
+    border-radius: 8px; /* Góc bo tròn nhẹ */
+    border: 1px solid #e5e7eb; /* Viền nhẹ */
+    transition: transform 0.3s ease;
+  
+    &:hover {
+      transform: scale(1.05); /* Phóng to nhẹ khi hover */
+    }
+  }
+}
+
+.status-tag {
+  display: inline-block;
+  transition: background 0.2s;
+}
+
+/* Status Classes */
+.status-1 { background: #f59e0b; } /* Chờ xác nhận */
+.status-2 { background: #22c55e; } /* Đã xác nhận */
+.status-3 { background: #ef4444; } /* Đã huỷ */
+.status-4 { background: #10b981; } /* Hoàn tất */

@@ -1,0 +1,184 @@
+<nz-layout *ngIf="canActive" class="min-h-full">
+  <nz-sider nzCollapsible [(nzCollapsed)]="isCollapsed" [class.hidden]="isCollapsed" [class.lg:block]="isCollapsed"
+    [nzWidth]="width" nzTheme="light" [nzTrigger]="null" [nzReverseArrow]="isReverseArrow"
+    class="!fixed left-0  z-10 !h-screen overflow-y-auto !overflow-x-hidden bg-[#22B14C] border-r-2 border-solid text-white shadow-[2px_0px_7px_0px_rgba(1,87,155,0.30)]">
+    <div class="relative w-full h-[70px]">
+      <img class="object-cover w-full h-full"  src="../../../assets/img/logoSB.png"/>
+    </div>
+    <div *ngIf="this.role[0] === 'Admin'" class="mt-5">
+      <ul nz-menu [nzMode]="'inline'" [nzInlineCollapsed]="isCollapsed" class="border-none">
+        <li nz-menu-item [routerLink]="['/', 'user-management']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-users"></i>
+          <span class="ml-3">Danh sách tài khoản</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'email-template']" nzMatchRouter class="menu-item">
+          <i class="fa-regular fa-pen-to-square"></i>
+          <span class="ml-3">Cấu hình email</span>
+        </li>
+        <!-- <li nz-menu-item [routerLink]="['/', 'setting']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-gear"></i>
+          <span class="ml-3">Cài đặt</span>
+        </li> -->
+      </ul>
+    </div>
+    <!-- Chủ sân -->
+    <div *ngIf="this.role[0] === 'Owner'" class="mt-5">
+      <ul nz-menu [nzMode]="'inline'" [nzInlineCollapsed]="isCollapsed" class="border-none">
+        <li nz-menu-item [routerLink]="['/', 'statistical']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-chart-simple"></i>
+          <span class="ml-3">Thống kê</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'owner-bookings']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-chart-simple"></i>
+          <span class="ml-3">Quản lý đơn hàng</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'facility']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-volleyball"></i>
+          <span class="ml-3">Quản lý sân</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'concert-by-owner']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-medal"></i>
+          <span class="ml-3">Quản lý sự kiện</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'shedule-owner']" nzMatchRouter class="menu-item">
+          <i class="fa-regular fa-calendar-days"></i>
+          <span class="ml-3">Quản lý lịch sân</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'price']" nzMatchRouter class="menu-item">
+          <i class="fa-solid fa-comments-dollar"></i>
+          <span class="ml-3">Quản lý giá</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'banner']" nzMatchRouter class="menu-item">
+          <i class="fa-regular fa-images"></i>
+          <span class="ml-3">Quản lý Banner</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/', 'owner-feedback']" nzMatchRouter class="menu-item">
+          <i class="fa-regular fa-images"></i>
+          <span class="ml-3">Quản lý đánh giá</span>
+        </li>
+      </ul>
+    </div>
+  </nz-sider>
+  <nz-layout class="bg-white" [ngClass]="{ 'ml-[280px]': !isCollapsed, 'lg:ml-[80px]': isCollapsed }">
+    <nz-header class="fixed top-0 right-0 left-0 h-[70px] z-50 bg-[#f2f2f2] shadow-shadow-beauty border-none px-4 flex items-center justify-between" 
+    [ngClass]="{ 'ml-[280px]': !isCollapsed, 'lg:ml-[80px]': isCollapsed, 'w-full': isCollapsed }">
+      <div class="flex items-center">
+        <div class="text-[32px] font-semibold text-[#000] ml-4">{{pageTitle}}</div>
+      </div>
+      <div class="flex items-center justify-end gap-4 relative cursor-pointer" (click)="toggleUserMenu()">
+        <div class="flex flex-col h-full justify-between items-end">
+          <div class="text-[16px] text-primary leading-[120%]">{{nameOwner}}</div>
+          <div class="text-[14px] leading-[120%]">{{this.role[0]}}</div>
+        </div>
+        <i class="fa-regular fa-circle-user text-[32px]"></i>
+
+        <div *ngIf="isUserMenuVisible" class="absolute right-0 top-[45px] bg-white shadow-lg rounded-md w-[180px] z-50">
+          <ul class="py-2">
+            <li class="px-4 py-2 !leading-[120%] hover:bg-[#F0F9F2] cursor-pointer" [routerLink]="['/my-info']">
+              <i class="fa-regular fa-user mr-2"></i>
+              <span class="text-[15px]">Tài khoản</span>
+            </li>
+            <li class="px-4 py-2 !leading-[120%] hover:bg-[#F0F9F2] cursor-pointer" [routerLink]="['/changePassword']">
+              <i class="fa-solid fa-key mr-2"></i>
+              <span class="text-[15px]">Đổi mật khẩu</span>
+            </li>
+            <li class="px-4 py-2 !leading-[120%] hover:bg-[#F0F9F2] text-red-500 cursor-pointer" (click)="handleLogout()">
+              <i class="fa-solid fa-right-from-bracket mr-2"></i>
+              <span class="text-[15px]">Đăng xuất</span>
+            </li>
+          </ul>
+        </div>
+    </div>
+  </nz-header>
+    <nz-content>
+      <div class="mt-[90px] px-1 h-full mb-[-100px]" [class.hidden]="!isCollapsed"
+        [class.lg:block]="!isCollapsed">
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
+
+<!-- Khách hàng -->
+<div *ngIf="!canActive">
+  <div class="w-full bg-white">
+    <div class="w-full bg-[#F9F9F9] h-[100px] flex items-center fixed top-0 left-0 right-0 z-10">
+        <div class="flex items-center justify-between w-full pr-7">
+            <img class="object-cover"  src="../../../assets/img/logoHomePage.png"/>
+            <div class="flex items-center justify-between gap-[30px] ">
+                <div [routerLink]="['/home-page']" class="text-primary font-bold text-[18px] hover:font-extrabold cursor-pointer">Trang chủ</div>
+                <div [routerLink]="['/list-feilds']" class="text-primary font-bold text-[18px] hover:font-extrabold cursor-pointer">Danh sách sân</div>
+
+                <div [routerLink]="['/concert']" class="text-primary font-bold text-[18px] hover:font-extrabold cursor-pointer">Sự kiện</div>
+                <div [routerLink]="['/history']" *ngIf="this.role" class="text-primary font-bold text-[18px] hover:font-extrabold cursor-pointer">Lịch sử đặt sân</div>
+                <div [routerLink]="['/contact']" class="text-primary font-bold text-[18px] hover:font-extrabold cursor-pointer">Liên hệ</div>
+            </div>
+            <div *ngIf="!this.role" class="flex items-center justify-between gap-[20px]">
+                <div class="bg-[#4FC460] text-white text-center text-[16px] py-[8px] w-[100px] rounded-[8px] cursor-pointer  shadow-shadow-btn"
+                [routerLink]="['/register']">Đăng ký</div>
+                <div class="bg-[#4FC460] text-white text-center text-[16px] py-[8px] w-[100px] rounded-[8px] cursor-pointer  shadow-shadow-btn"
+                [routerLink]="['/login']">Đăng nhập</div>
+            </div>
+            <div class="flex items-center justify-end gap-4 relative cursor-pointer" *ngIf="this.role" (click)="toggleUserMenu()">
+              <div class="flex flex-col justify-between items-end">
+                <div class="text-[16px] text-primary">{{nameOwner}}</div>
+                <div class="text-[14px]">Khách hàng</div>
+              </div>
+              <i class="fa-regular fa-circle-user text-[32px]"></i>
+
+              <div *ngIf="isUserMenuVisible" class="absolute right-0 top-[45px] bg-white shadow-lg rounded-md w-[180px] z-50">
+                <ul class="py-2">
+                  <li class="px-4 py-2 hover:bg-[#F0F9F2] cursor-pointer" [routerLink]="['/my-info']">
+                    <i class="fa-regular fa-user mr-2"></i>
+                    <span>Tài khoản</span>
+                  </li>
+                  <li class="px-4 py-2 hover:bg-[#F0F9F2] cursor-pointer" [routerLink]="['/changePassword']">
+                    <i class="fa-solid fa-key mr-2"></i>
+                    <span>Đổi mật khẩu</span>
+                  </li>
+                  <li class="px-4 py-2 hover:bg-[#F0F9F2] text-red-500 cursor-pointer" (click)="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i>
+                    <span>Đăng xuất</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
+    
+   <!-- Footer -->
+<div class="footer-container relative h-[300px] w-full mt-[150px] bg-gray-100 flex py-[40px] px-[60px]">
+  <div class="w-full max-w-6xl mx-auto flex justify-between items-start flex-wrap gap-x-16">
+    
+    <!-- Logo và mô tả -->
+    <div class="footer-section flex flex-col items-start text-left flex-1 min-w-[200px]">
+      <img class="footer-logo object-cover w-28 h-auto mb-4" src="../../../assets/img/logoHomePage.png" alt="3AT SPORTS Logo" aria-label="Logo 3AT SPORTS" />
+      <p class="footer-text text-gray-600 leading-[145%]">
+        3AT SPORTS cung cấp các tiện ích thông minh giúp bạn tìm sân bãi và đặt sân một cách hiệu quả nhất.
+      </p>
+    </div>
+
+    <!-- Cột thông tin -->
+    <div class="footer-section flex flex-col items-start text-left flex-1 min-w-[200px]">
+      <h3 class="footer-title text-gray-800 font-semibold mb-3">Thông tin</h3>
+      <p class="footer-text text-gray-600 leading-[145%]">
+        Email: {{ 'tuananhmai239@gmail.com' }}
+      </p>      
+      <p class="footer-text text-gray-600 leading-[145%] mt-2">Thông tin chi tiết:Facebook Nguyễn Thế Công</p>
+      <p class="footer-text text-gray-600 leading-[145%] mt-2">Số điện thoại: 096440523</p>
+    </div>
+
+    <!-- Cột liên hệ chủ sân -->
+    <div class="footer-section flex flex-col items-start text-left flex-1 min-w-[200px]">
+      <h3 class="footer-title text-gray-800 font-semibold mb-3">Liên hệ chủ sân</h3>
+      <p class="footer-text text-gray-600 leading-[145%]">0938 483 7434 (Nguyễn Văn Liêm)</p>
+      <p class="footer-text text-gray-600 leading-[145%] mt-2">0965 381 232 (Thế Công)</p>
+    </div>
+  </div>
+
+  <!-- Hình ảnh footer -->
+  <img class="footer-icon object-cover w-40 mt-6 lg:absolute lg:bottom-10 lg:right-10" src="../../../assets/img/footerIcon.png" alt="Footer Icon" aria-label="Biểu tượng footer" />
+</div>
+</div>
+</div>

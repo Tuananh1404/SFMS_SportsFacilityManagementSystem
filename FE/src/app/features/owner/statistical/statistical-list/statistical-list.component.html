@@ -1,0 +1,65 @@
+ <div class="w-full py-10 px-5">
+  <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+    <div class="p-4 rounded-lg bg-gray-200 cursor-pointer hover:bg-gray-300" (click)="openPopupHistory()">
+      <div class="text-[16px] font-medium text-black">Doanh thu</div>
+      <div class="text-[18px] font-semibold text-black">{{ revenueThisMonth | number }} VND</div>
+    </div>
+  
+    <div class="p-4 rounded-lg bg-gray-200 cursor-pointer hover:bg-gray-300" (click)="openThisMonthHistory()">
+      <div class="text-[16px] font-medium text-black">Số đơn đặt tháng</div>
+      <div class="text-[18px] font-semibold text-black">{{ totalBookingsThisMonth }}</div>
+    </div>
+  
+    <div class="p-4 rounded-lg bg-gray-200 cursor-pointer hover:bg-gray-300" (click)="openPopupTodayHistory()">
+      <div class="text-[16px] font-medium text-black">Số đơn hôm nay</div>
+      <div class="text-[18px] font-semibold text-black">{{ todayBookings }}</div>
+    </div>
+  
+    <!-- Số đơn hoàn thành trong tháng -->
+    <div
+    class="p-4 rounded-lg bg-gray-200 cursor-pointer hover:bg-gray-300"
+    (click)="openCompletedThisMonthPopup()">
+    <div class="text-[16px] font-medium text-black">Đơn hoàn thành tháng</div>
+    <div class="text-[18px] font-semibold text-black">{{ completedBookingsThisMonth }}</div>
+    </div>
+
+    <div class="p-4 rounded-lg bg-gray-200">
+      <div class="text-[16px] font-medium text-black">Tổng sự kiện</div>
+      <div class="text-[18px] font-semibold text-black">{{ totalEvents }}</div>
+    </div>
+  
+    <div class="p-4 rounded-lg bg-gray-200">
+      <div class="text-[16px] font-medium text-black">Tổng sân</div>
+      <div class="text-[18px] font-semibold text-black">{{ totalFacilities }}</div>
+    </div>
+  </div>
+  
+
+    <div class="w-full flex flex-col shadow-shadow-beauty mt-[40px] p-4 rounded-lg">
+      <div class="w-full flex justify-between gap-2 pl-4">
+        <div class="text-[18px] font-semibold text-black text-center mt-2">
+          Biểu đồ cột thống kê số đơn tháng
+        </div>        
+          <div class="flex gap-2">
+              <i (click)="handleChangeChart('columns')"  
+                  [ngClass]="chartType === 'columns' ? 'text-myRed' : 'text-primary'"
+                  class="fa-solid fa-chart-simple text-[20px] cursor-pointer hover:scale-105"></i>
+              <i (click)="handleChangeChart('circle')"  
+                  [ngClass]="chartType === 'circle' ? 'text-myRed' : 'text-primary'"
+                  class="fa-solid fa-chart-pie text-[20px] cursor-pointer hover:scale-105"></i>
+          </div>
+      </div>
+
+      <div *ngIf="chartType === 'columns' && listData.length">
+        <app-chart-columns [listData]="listData"></app-chart-columns>
+      </div>
+      <div *ngIf="chartType === 'circle' && listData.length" class="w-full h-full flex justify-center">
+        <app-chart-circle [listData]="listData"></app-chart-circle>
+      </div>
+    </div>
+  </div>
+  <app-popup-list-history 
+    [isVisible]="isHistoryVisible" 
+    [listHistory]="listHistory"
+    (changeVisibleHistory)="handleHistoryVisibilityChange($event)">
+  </app-popup-list-history>

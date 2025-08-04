@@ -1,0 +1,115 @@
+<div class="h-[100vh] w-full p-5">
+  <!-- SEARCH + FILTER BAR -->
+  <div class="mb-6 flex flex-wrap gap-4 items-center">
+    <!-- Search -->
+    <div class="relative w-[280px]">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-green-700 text-[14px]"></i>
+      <input
+        (input)="onSearch($event)"
+        class="h-[40px] w-full pl-8 pr-3 border border-green-700 rounded-lg text-[14px] outline-none focus:ring-1 focus:ring-green-600"
+        placeholder="Tìm kiếm tên sự kiện"
+      />
+    </div>
+
+    <!-- Filter by eventType -->
+    <select
+      class="h-[40px] min-w-[180px] border border-green-700 rounded px-3 text-[14px] shadow-sm focus:ring-2 focus:ring-green-300 focus:border-green-800"
+      [(ngModel)]="params.eventTypeFilter"
+      (change)="applyFilterSort()">
+      <option *ngFor="let type of listEventTypes" [value]="type.value">{{ type.label }}</option>
+    </select>
+
+    <!-- Add button -->
+    <div
+      [routerLink]="['/concert-by-owner/add']"
+      class="ml-auto px-[12px] py-[8px] rounded-[6px] flex items-center justify-center gap-1 border border-primary text-primary cursor-pointer hover:bg-primary hover:text-[#fff]">
+      <i class="fa-solid fa-circle-plus"></i>
+      Thêm sự kiện
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div [style.height]="maxheight ? maxheight : '600px'" class="overflow-x-auto overflow-y-auto border rounded-md">
+    <table class="w-full text-[13px] font-normal relative">
+      <thead class="bg-[#96E6A1] text-center sticky top-0 z-10">
+        <tr class="*:py-3 *:px-2">
+          <th>#</th>
+          <th class="cursor-pointer" (click)="toggleSort('eventType')">
+            <div class="flex items-center justify-center gap-[6px]">
+              Loại sự kiện
+              <div class="flex flex-col text-[10px] leading-[10px]">
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'eventType_asc', 'text-gray-400': params.sortBy !== 'eventType_asc' }">▲</span>
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'eventType_desc', 'text-gray-400': params.sortBy !== 'eventType_desc' }">▼</span>
+              </div>
+            </div>
+          </th>
+          <th class="cursor-pointer" (click)="toggleSort('title')">
+            <div class="flex items-center justify-center gap-[6px]">
+              Tên sự kiện
+              <div class="flex flex-col text-[10px] leading-[10px]">
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'title_asc', 'text-gray-400': params.sortBy !== 'title_asc' }">▲</span>
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'title_desc', 'text-gray-400': params.sortBy !== 'title_desc' }">▼</span>
+              </div>
+            </div>
+          </th>
+          <th>Ảnh</th>
+          <th class="cursor-pointer" (click)="toggleSort('startTime')">
+            <div class="flex items-center justify-center gap-[6px]">
+              Ngày bắt đầu
+              <div class="flex flex-col text-[10px] leading-[10px]">
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'startTime_asc', 'text-gray-400': params.sortBy !== 'startTime_asc' }">▲</span>
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'startTime_desc', 'text-gray-400': params.sortBy !== 'startTime_desc' }">▼</span>
+              </div>
+            </div>
+          </th>
+          <th>Ngày kết thúc</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody *ngIf="!isLoading; else loadingTpl">
+        <tr *ngIf="listConcert.length === 0">
+          <td colspan="7" class="text-center py-6 text-gray-500">Không có dữ liệu phù hợp</td>
+        </tr>
+        <tr class="border-b text-center *:py-3 *:px-2" *ngFor="let item of listConcert; let index = index">
+          <td>{{ index + 1 }}</td>
+          <td>{{ item?.eventType }}</td>
+          <td>{{ item?.title }}</td>
+          <td>
+            <div class="flex justify-center">
+              <img class="object-cover w-[100px] h-[60px]" [src]="item.imageUrl" />
+            </div>
+          </td>
+          <td>{{ item?.startTime | date:'HH:mm dd/MM/yyyy' }}</td>
+          <td>{{ item?.endTime | date:'HH:mm dd/MM/yyyy' }}</td>
+          <td class="relative">
+            <i class="fa-solid fa-ellipsis-vertical cursor-pointer p-4 hover:scale-105 hover:text-primary" (click)="toggleMenu(item.id)"></i>
+            <div *ngIf="selectedConcertId === item.id" class="absolute right-0 mt-1 w-[120px] bg-white border rounded-lg shadow-lg z-10">
+              <div class="p-2 cursor-pointer hover:bg-gray-200" (click)="viewDetail(item.id)">Xem chi tiết</div>
+              <div class="p-2 cursor-pointer hover:bg-gray-200 text-red-500" (click)="openDeletePopup(item)">Xoá</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+
+      <ng-template #loadingTpl>
+        <tr>
+          <td colspan="7" class="py-6 text-center"><nz-spin nzSize="large"></nz-spin></td>
+        </tr>
+      </ng-template>
+    </table>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="float-right w-fit pb-6">
+    <app-pagi
+      [totalCount]="totalCount"
+      [page]="params.page"
+      [pageSize]="params.pageSize"
+      (PageEvent)="changePage($event)"
+      (PageSizeEvent)="changePageSize($event)">
+    </app-pagi>
+  </div>
+</div>
+
+<app-popup-delete [isVisible]="isVisible" [eventItem]="eventItem" (changeVisibleDelete)="handleChangeVisible($event)"></app-popup-delete>

@@ -1,0 +1,82 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzWidth="750px"
+  nzCentered
+  [nzContent]="modalContent"
+  [nzFooter]="modalFooter"
+  (nzOnCancel)="handleCancel()"
+  class="rounded-xl"
+>
+  <!-- Nội dung modal -->
+  <ng-template #modalContent>
+    <form [formGroup]="form" class="flex flex-col gap-4 w-full">
+      <div class="text-left font-semibold text-[22px]">
+        {{ isEdit ? 'Chỉnh sửa cấu hình email' : 'Thêm mới cấu hình email' }}
+      </div>
+  
+      <!-- Template Name -->
+      <div class="w-full flex flex-col border rounded">
+        <div class="h-10 uppercase bg-[#F8F8FC] font-semibold text-[#82869E] px-4 py-2">
+          Template name <span class="text-red-500 ml-1">*</span>
+        </div>
+        <input
+          formControlName="templateName"
+          placeholder="Nhập tên cấu hình"
+          class="w-full outline-none px-4 py-2 transition-all duration-200"
+          [readonly]="isEdit"
+          [class.text-gray-500]="isEdit"
+          [class.font-semibold]="isEdit"
+          [class.bg-[#f5f5f5]]="isEdit"
+        />
+      </div>
+  
+      <!-- Subject -->
+      <div class="w-full flex flex-col border rounded">
+        <div class="h-10 uppercase bg-[#F8F8FC] font-semibold text-[#82869E] px-4 py-2">
+          Subject <span class="text-red-500 ml-1">*</span>
+        </div>
+        <input
+          formControlName="subject"
+          placeholder="Nhập tiêu đề"
+          class="w-full outline-none px-4 py-2"
+        />
+      </div>
+  
+      <!-- Body -->
+      <div class="w-full flex flex-col border rounded">
+        <div class="h-10 uppercase bg-[#F8F8FC] font-semibold text-[#82869E] px-4 py-2">
+          Body <span class="text-red-500 ml-1">*</span>
+        </div>
+        <textarea
+          formControlName="body"
+          placeholder="Nhập nội dung email"
+          class="w-full outline-none px-4 py-2"
+          rows="6"
+        ></textarea>
+      </div>
+    </form>
+  </ng-template>
+  
+
+  <!-- Footer -->
+  <ng-template #modalFooter>
+    <div class="flex justify-center gap-6">
+      <button
+        nz-button
+        nzType="default"
+        class="px-6 py-2 w-[120px] bg-[#969696] text-white font-medium rounded-lg"
+        (click)="handleCancel()"
+      >
+        Quay lại
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        class="!bg-[#14b82e] px-6 py-2 w-[120px] text-white font-medium rounded-lg"
+        (click)="handleOk()"
+      >
+        {{ isEdit ? 'Cập nhật' : 'Tạo mới' }}
+      </button>
+    </div>
+  </ng-template>
+</nz-modal>

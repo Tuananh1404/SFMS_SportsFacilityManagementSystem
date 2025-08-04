@@ -1,0 +1,134 @@
+<div class="w-full mt-[100px] p-5 mb-[-100px]">
+    <div class="flex items-center justify-start gap-2 text-[16px]">
+        <div class="cursor-pointer hover:scale-105 hover:text-primary" [routerLink]="['/home-page']">Trang chủ</div>
+        <div>/</div>
+        <div class="text-primary">Tài khoản</div>
+    </div>
+    <div class="flex-1 pt-8 px-[50px] rounded-lg overflow-y-auto">
+        <div class="flex gap-2 justify-center flex-col items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-regular fa-user text-3xl"></i>
+                <span class="font-Lexend text-3xl font-bold">Thông tin cá nhân</span>
+            </div>
+            <div class="h-8">
+                <div *ngIf="!isEdit" class="text-info text-xs hover:scale-105 mt-2 cursor-pointer"
+                (click)="handleEdit()">Chỉnh sửa thông tin</div>
+            </div>
+        </div>
+        <form class="flex flex-col gap-2 mt-4 p-[1px] " [formGroup]="form">
+            <div class="w-full flex flex-col items-center gap-3 justify-center mb-4">
+                <div *ngIf="!imagePreview" class="w-[150px] h-[150px] border-2 border-dashed border-gray-300 rounded-full flex flex-col items-center justify-center cursor-pointer" (click)="fileInput.click()">
+                    <i class="fa-regular fa-user text-4xl text-gray-400 mb-2"></i>
+                    <p class="text-gray-500 text-sm text-center">Nhấp để tải lên ảnh đại diện</p>
+                    <input 
+                        #fileInput 
+                        type="file" 
+                        accept="image/*" 
+                        class="hidden" 
+                        (change)="onFileSelected($event)"
+                    />
+                </div>
+                <div *ngIf="imagePreview" class="relative">
+                    <img [src]="imagePreview" alt="Avatar" class="w-[150px] h-[150px] object-cover rounded-full border-2 border-gray-200">
+                    <button *ngIf="isEdit"
+                        class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md"
+                        (click)="removeImage()"
+                    >
+                        <i class="fa-solid fa-times text-xs"></i>
+                    </button>
+                </div>
+                <div *ngIf="uploadProgress > 0 && uploadProgress < 100" class="w-full max-w-[200px]">
+                    <div class="bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-blue-600 h-2.5 rounded-full" [style.width.%]="uploadProgress"></div>
+                    </div>
+                    <p class="text-xs text-center mt-1">Đang tải lên: {{ uploadProgress }}%</p>
+                </div>
+            </div>
+
+            <div class="flex w-full gap-9">
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Họ và tên</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <input matInput formControlName="fullName" />
+                    </mat-form-field>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Tên đăng nhập</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <input matInput formControlName="userName" />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="flex w-full gap-9">
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Ngày sinh</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <input matInput [matDatepicker]="picker" formControlName="dob" />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="picker"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Giới tính</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <mat-select formControlName="gender">
+                            <mat-option
+                                *ngFor="let item of listGender"
+                                [value]="item.value"
+                            >
+                                {{ item.label }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="flex w-full gap-9">
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Số điện thoại</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <input matInput formControlName="phoneNumber" />
+                    </mat-form-field>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Email</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <input matInput formControlName="email" />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="flex w-full gap-9">
+                <div class="flex flex-col flex-1">
+                    <span class="mb-2"
+                    [ngClass]="!isEdit ? 'font-normal text-[#888]' : 'font-medium text-textColor' "
+                    >Địa chỉ</span>
+                    <mat-form-field class="custom-input" appearance="outline">
+                        <input matInput formControlName="address" />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div *ngIf="isEdit" class="flex justify-center items-center mt-[40px] gap-4">
+                <div (click)="handleCancel()" class="rounded-lg px-3 py-2 font-semibold text-white bg-[#BAC1CC] cursor-pointer">
+                    Huỷ bỏ
+                </div>
+                <div (click)="handleSubmit()" class="rounded-lg px-3 py-2 font-semibold text-white bg-[#22B14C] cursor-pointer">
+                    Lưu thay đổi
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

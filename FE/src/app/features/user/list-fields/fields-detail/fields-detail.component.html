@@ -1,0 +1,109 @@
+<div class="mt-[100px] w-full p-5 mb-[-100px]">
+    <div class="flex items-center justify-start gap-2 text-[16px]">
+        <div class="cursor-pointer hover:scale-105 hover:text-primary" [routerLink]="['/home-page']">Trang chủ</div>
+        <div>/</div>
+        <div class="cursor-pointer hover:scale-105 hover:text-primary" [routerLink]="['/list-feilds']">Sân thể thao</div>
+        <div>/</div>
+        <div class="text-primary">Chi tiết</div>
+    </div>
+    <div *ngIf="!isShedule" class="w-full flex items-start px-5 mt-7 gap-5">
+        <div class="w-[50%] flex flex-col gap-5">
+            <img class="object-cover w-full h-[400px]" [src]="selectedField.imageUrl"/>
+        </div>
+        <div class="w-[50%] flex flex-col items-start justify-start gap-3">
+            <div class="text-[28px] font-semibold">{{selectedField.name}}</div>
+            <div class="text-[16px] leading-[120%] font-semibold">Địa chỉ: 
+                <span class="font-normal">{{selectedField.address}}</span>
+            </div>
+            <div class="text-[16px] leading-[120%] font-semibold">Mô tả: 
+                <span class="font-normal">{{selectedField.description}}</span>
+            </div>
+            <div (click)="nextShedule()" class="bg-[#22B14C] rounded-[16px] py-[10px] mt-3 px-4 shadow-shadow-beauty text-white text-[15px] font-semibold cursor-pointer hover:scale-105">
+                <i class="fa-solid fa-calendar-days"></i>
+                Xem lịch ngay
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!isShedule && reviews.length" class="reviews-container mt-16 bg-white w-full p-6">
+      <h2 class="reviews-title text-2xl font-bold mb-6 text-green-600">Đánh giá của khách hàng</h2>
+    
+      <div *ngFor="let review of reviews" class="review-card relative bg-white border border-gray-200 rounded-xl p-6 mb-6 shadow-sm hover:shadow-md transition duration-300">
+        <!-- Avatar + Name + Date -->
+        <div class="flex items-start gap-4 mb-4">
+          <!-- Avatar Layer -->
+          <div class="avatar w-12 h-12 flex items-center justify-center bg-gray-200 text-gray-800 font-semibold text-lg rounded-full">
+            {{ review.userName ? review.userName.charAt(0).toUpperCase() : 'A' }}
+          </div>
+    
+          <!-- Name + Date + Menu -->
+          <div class="flex-1">
+            <div class="flex justify-between items-center">
+              <div class="username font-semibold text-gray-900 text-base">{{ review.userName || 'Ẩn danh' }}</div>
+              <div class="date text-sm text-gray-500 italic">{{ review.createdDate | date:'dd/MM/yyyy' }}</div>
+            </div>
+    
+            <!-- Star rating -->
+            <div class="rating flex gap-1 text-yellow-400 text-lg mt-1">
+              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                <i [ngClass]="star <= review.rating ? 'fas fa-star' : 'far fa-star'" class="star"></i>
+              </ng-container>
+            </div>
+    
+            <!-- Comment -->
+            <p class="comment text-gray-800 text-[15px] leading-relaxed mt-2">{{ review.comment }}</p>
+          </div>
+    
+          <!-- Menu -->
+          <div class="relative">
+            <button
+              (click)="review.showMenu = !review.showMenu"
+              class="menu-btn text-gray-500 hover:text-green-600 transition"
+              aria-label="Menu tùy chọn đánh giá"
+            >
+              <i class="fas fa-ellipsis-h"></i>
+            </button>
+    
+            <div
+              *ngIf="review.showMenu"
+              class="menu-dropdown absolute top-7 right-0 z-20 bg-white border border-gray-200 rounded-md shadow-md w-[140px]"
+            >
+             <!-- Nút Xoá: chỉ hiển thị nếu là review của currentUser -->
+          <button
+          *ngIf="review.userId === currentUserId"
+          (click)="deleteReview(review.id)"
+          class="menu-item w-full px-4 py-2 text-left text-red-500 hover:bg-red-50 hover:text-red-700 rounded-t-md"
+          aria-label="Xóa đánh giá">
+          Xoá
+          </button>
+
+              <button
+                class="menu-item w-full px-4 py-2 text-left text-blue-500 hover:bg-blue-50 hover:text-blue-700 rounded-b-md"
+                aria-label="Trả lời đánh giá"
+              >
+                Trả lời
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+   
+    <div *ngIf="isShedule" class="flex items-start gap-5 mt-7">
+        <div class="w-[25%] flex flex-col items-center">
+            <img class="object-cover w-full h-[200px]" [src]="selectedField.imageUrl"/>       
+                 <div class="w-full flex flex-col items-start justify-start gap-3 mt-5">
+                <div class="text-[22px] font-semibold">{{selectedField.name}}</div>
+                <div class="text-[14px] leading-[120%] font-semibold">Địa chỉ: 
+                    <span class="font-normal">{{selectedField.address}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="w-[75%]">
+            <app-feilds-shedule></app-feilds-shedule>
+                </div>
+                
+    </div>
+</div>

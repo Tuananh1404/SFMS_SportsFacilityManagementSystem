@@ -1,0 +1,111 @@
+<div>
+  <!-- Legend -->
+  <div class="mb-4 flex flex-wrap gap-2">
+    <div class="flex items-center">
+      <div class="w-4 h-4 bg-green-400 mr-1"></div>
+      <span>Trống</span>
+    </div>
+    <div class="flex items-center">
+      <div class="w-4 h-4 bg-blue-400 mr-1"></div>
+      <span>Hết chỗ</span>
+    </div>
+    <div class="flex items-center">
+      <div class="w-4 h-4 bg-red-400 mr-1"></div>
+      <span>Đã đóng</span>
+    </div>
+    <div *ngIf="isLoggedIn()" class="flex items-center">
+      <div class="w-4 h-4 bg-gray-400 mr-1"></div>
+      <span>Chờ phê duyệt</span>
+    </div>
+    <div class="flex items-center">
+      <div class="w-4 h-4 bg-white mr-1 border"></div>
+      <span>Không có lịch</span>
+    </div>
+    <div *ngIf="isLoggedIn()" class="flex items-center">
+      <div class="w-4 h-4 bg-yellow-400 mr-1"></div>
+      <span>Đã đặt</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex justify-between items-center mb-4">
+    <button 
+      class="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed" 
+      (click)="previousWeek()" 
+      [disabled]="!canGoPrevious()"
+    >
+      Tuần trước
+    </button>
+    
+    <h2 class="text-xl font-bold">{{ getCurrentWeekName() }}</h2>
+    
+    <button 
+      class="px-4 py-2 bg-blue-500 text-white rounded disabled:bg-gray-300 disabled:cursor-not-allowed" 
+      (click)="nextWeek()" 
+      [disabled]="!canGoNext()"
+    >
+      Tuần sau
+    </button>
+  </div>
+
+  <!-- Schedule -->
+  <div class="w-full overflow-x-auto">
+    <div class="min-w-[900px]">
+      <!-- Day headers -->
+      <div class="grid grid-cols-8 border-b border-gray-300 bg-gray-100 text-center font-semibold text-sm">
+        <div class="p-2">Thời gian</div>
+        <div *ngFor="let day of weekDays" 
+             [ngClass]="{ 'bg-yellow-100': isToday(day) }"
+             class="p-2">
+          {{ dayNames[day.getDay()] }} <br />
+          <span class="text-xs">{{ formatDate(day) }}</span>
+        </div>
+      </div>
+
+      <!-- Schedule blocks -->
+      <div class="relative grid grid-cols-8" style="height: 720px;">
+        <!-- Time column -->
+        <div class="flex flex-col border-r border-gray-300 bg-gray-50">
+          <div *ngFor="let timeRange of timeRanges"
+               class="h-[60px] border-b border-dashed text-xs text-gray-500 p-1 text-center">
+            {{ timeRange.label }}
+          </div>
+        </div>
+
+        <!-- Day columns -->
+        <div *ngFor="let day of weekDays; let dayIndex = index"
+             class="relative border-r border-gray-300 bg-white">
+          <!-- Time blocks -->
+          <div *ngFor="let timeRange of timeRanges"
+               class="border-b border-dashed h-[60px]"></div>
+
+          <!-- Slot data -->
+          <ng-container *ngFor="let timeRange of timeRanges; let timeIndex = index">
+            <ng-container *ngIf="getSlot(dayIndex, timeIndex) as slot">
+              <div
+                class="absolute left-1 right-1 rounded-[6px] px-2 py-[2px] text-xs text-white font-medium shadow-md cursor-pointer group transition"
+                [style.top.px]="timeIndex * 60"
+                [style.height.px]="60"
+                [ngClass]="statusColorMap[slot.status]"
+                (click)="selectSlot(slot)">
+
+                <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                  {{ statusTextMap[slot.status] }}<br />
+                  {{ slot.finalPrice | number:'1.0-0' }} VND
+                </div>
+
+              </div>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<app-modal-book [isVisibleBook]="isVisibleBook" [slot]="slot" [detailInfo]="detailInfo" (changeVisibleBook)="handleChangeVisibleBook($event)"></app-modal-book>
+<app-modal-detail [isVisibleDetail]="isVisibleDetail" [slot]="slot" [detailInfo]="detailInfo" (changeVisibleDetail)="handleChangeVisibleDetail($event)"></app-modal-detail>
+<app-modal-close [isVisibleClosed]="isVisibleClosed" [slot]="slot" [detailInfo]="detailInfo" (changeVisibleClosed)="handleChangeVisibleClosed($event)"></app-modal-close>
+<app-modal-cancel [isVisibleCancel]="isVisibleCancel" [slot]="slot" [detailInfo]="detailInfo" (changeVisibleCancel)="handleChangeVisibleCancel($event)"></app-modal-cancel>
+<app-popup-need-login [isVisible]="isVisible" (changeVisibleDelete)="handleChangeVisible($event)"></app-popup-need-login>

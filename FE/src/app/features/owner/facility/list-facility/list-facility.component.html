@@ -1,0 +1,115 @@
+<div class="h-[100vh] w-full p-5">
+  <!-- Search + Filter + Add -->
+  <div class="mb-8 flex flex-wrap gap-4 items-center">
+    <!-- Search -->
+    <div class="relative w-[300px]">
+      <i class="fa-solid fa-magnifying-glass absolute left-[12px] top-[50%] translate-y-[-50%] text-green-700"></i>
+      <input
+        (input)="onSearch($event)"
+        class="h-[40px] bg-white border-[2px] border-green-700 w-full pr-2 pl-8 rounded-xl outline-none shadow-sm focus:border-green-800 focus:ring-2 focus:ring-green-300"
+        placeholder="Tìm kiếm tên sân"
+      />
+    </div>
+
+    <!-- Filter by type -->
+    <select
+    class="h-[40px] min-w-[180px] border border-green-700 rounded px-3 text-[14px] shadow-sm focus:ring-2 focus:ring-green-300 focus:border-green-800"
+    [(ngModel)]="params.typeFilter"
+    (change)="applyFilterSort()">
+    <option *ngFor="let type of listType" [value]="type.value">{{ type.label }}</option>
+  </select>
+
+    <!-- Add button -->
+    <div
+      [routerLink]="['/facility/add']"
+      class="ml-auto px-[12px] py-[8px] rounded-[6px] flex items-center justify-center gap-1 border border-primary text-primary cursor-pointer hover:bg-primary hover:text-white">
+      <i class="fa-solid fa-circle-plus"></i> Thêm sân mới
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div [style.height]=" maxheight ? maxheight:'550px'" class="overflow-x-auto overflow-y-auto border rounded-md">
+    <table class="text-[13px] font-normal w-full">
+      <thead class="bg-[#96E6A1] text-center sticky top-0 z-10 text-[14px] text-black font-semibold leading-[1.2]">
+        <tr class="*:py-[14px] *:px-3 whitespace-nowrap">
+          <th class="px-1">#</th>
+          <th>Môn thể thao</th>
+
+          <th class="cursor-pointer select-none" (click)="toggleSort('name')">
+            <div class="flex items-center justify-center gap-[6px]">
+              Tên sân
+              <div class="flex flex-col text-[10px] leading-[10px]">
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'name_asc', 'text-gray-400': params.sortBy !== 'name_asc' }">▲</span>
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'name_desc', 'text-gray-400': params.sortBy !== 'name_desc' }">▼</span>
+              </div>
+            </div>
+          </th>
+
+          <th>Ảnh</th>
+
+          <th class="cursor-pointer select-none" (click)="toggleSort('address')">
+            <div class="flex items-center justify-center gap-[6px]">
+              Địa chỉ
+              <div class="flex flex-col text-[10px] leading-[10px]">
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'address_asc', 'text-gray-400': params.sortBy !== 'address_asc' }">▲</span>
+                <span [ngClass]="{ 'text-black font-bold': params.sortBy === 'address_desc', 'text-gray-400': params.sortBy !== 'address_desc' }">▼</span>
+              </div>
+            </div>
+          </th>
+
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody *ngIf="!isLoading; else loadingTpl">
+        <tr *ngIf="listFacility.length === 0">
+          <td colspan="6" class="text-center py-5 text-gray-500">Danh sách trống</td>
+        </tr>
+
+        <tr class="*:py-4 *:text-center border-b border px-2 h-[60px]" *ngFor="let item of listFacility; let index = index">
+          <td class="px-1">{{ index + 1 }}</td>
+          <td>{{ item?.facilityType }}</td>
+          <td class="text-left">{{ item?.name }}</td>
+          <td>
+            <div class="flex justify-center">
+              <img class="object-cover w-[100px] h-[60px]" [src]="item.imageUrl" />
+            </div>
+          </td>
+          <td class="text-left">{{ item?.address }}</td>
+          <td class="relative">
+            <i class="fa-solid fa-ellipsis-vertical cursor-pointer p-4 hover:scale-105 hover:text-primary" (click)="toggleMenu(item.id)"></i>
+            <div *ngIf="selectedFacilityId === item.id" class="absolute right-0 mt-1 w-[120px] bg-white border rounded-lg shadow-lg z-10">
+              <div class="p-2 cursor-pointer hover:bg-gray-200" (click)="viewDetail(item.id)">Xem chi tiết</div>
+              <div class="p-2 cursor-pointer hover:bg-gray-200 text-red-500" (click)="openDeletePopup(item)">Xoá</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+
+      <ng-template #loadingTpl>
+        <tr>
+          <td colspan="6" class="py-8 text-center">
+            <nz-spin nzSize="large"></nz-spin>
+          </td>
+        </tr>
+      </ng-template>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="float-right w-fit pb-6">
+    <app-pagi
+      [totalCount]="totalCount"
+      [page]="params.page"
+      [pageSize]="params.pageSize"
+      (PageEvent)="changePage($event)"
+      (PageSizeEvent)="changePageSize($event)">
+    </app-pagi>
+  </div>
+</div>
+
+<app-popup-delete
+  [isVisible]="isVisible"
+  [facilityItem]="facilityItem"
+  (changeVisibleDelete)="handleChangeVisible($event)">
+</app-popup-delete>

@@ -1,0 +1,17 @@
+/* tailwind đã hỗ trợ gần đủ, thêm class nếu cần */
+.event-block {
+    border-radius: 6px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .shadow-md {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  
+  .group:hover {
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+    transform: scale(1.02);
+  }
+  .transition {
+    transition: all 0.2s ease-in-out;
+  }

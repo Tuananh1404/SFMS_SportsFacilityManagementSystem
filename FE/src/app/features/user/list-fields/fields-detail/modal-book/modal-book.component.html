@@ -1,0 +1,218 @@
+<nz-modal nzWidth="950px" [(nzVisible)]="isVisibleBook" nzCentered [nzContent]="modalContent"
+    [nzFooter]="modalFooter" (nzOnCancel)="handleCancel()" class="rounded-xl">
+
+    <ng-template #modalContent>
+        <form [formGroup]="form" class="flex flex-col gap-[10px] w-full">
+            <div class="text-center !text-[20px] font-semibold">Đặt lịch sân</div>
+            <div class="flex w-full gap-[10px]">
+                <div class="w-[50%] flex flex-col border">
+                    <div class="p-4">
+                        <!-- Nút chuyển sang nhập thông tin mới -->
+                        <button
+                          *ngIf="useMyInfo"
+                          type="button"
+                          class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm"
+                          (click)="onToggleUseMyInfo(false)">
+                          Nhập thông tin mới
+                        </button>
+                        <!-- Nút quay lại dùng thông tin cũ -->
+                        <button
+                          *ngIf="!useMyInfo"
+                          type="button"
+                          class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 text-sm"
+                          (click)="onToggleUseMyInfo(true)">
+                          Dùng lại thông tin của tôi
+                        </button>
+                      </div>                                       
+                    <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Khách hàng</div>
+                    <div class="flex flex-col items-start w-full">
+                        <div class="w-full flex flex-col">
+                            <span class="text-sm font-medium text-gray-700 px-[10px] mb-1">
+                                Họ tên người đặt <span class="text-red-500">*</span>
+                            </span>
+                            <input class="h-[40px] w-full px-[10px] py-[8px] outline-none border-none" placeholder="Nhập họ tên người đặt" formControlName="nameCustomer" />
+                        </div>
+                        <div class="w-full flex flex-col">
+                            <span class="text-sm font-medium text-gray-700 px-[10px] mb-1">
+                                Email người đặt <span class="text-red-500">*</span>
+                            </span>
+                            <input class="h-[40px] w-full px-[10px] py-[8px] outline-none border-none" placeholder="Nhập email người đặt" formControlName="customerEmail" />
+                        </div>
+                        <div class="w-full flex flex-col">
+                            <span class="text-sm font-medium text-gray-700 px-[10px] mb-1">
+                                Số điện thoại người đặt <span class="text-red-500">*</span>
+                            </span>
+                            <input class="h-[40px] w-full px-[10px] py-[8px] outline-none border-none" placeholder="Nhập số điện thoại người đặt" formControlName="cellPhone" />
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[50%] flex flex-col border">
+                    <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Chủ sân</div>
+                    <div class="flex flex-col items-start w-full">
+                        <div class="h-[40px] w-full px-[10px] py-[8px] text-[16px] text-[#434657] font-medium">
+                            {{slot.ownerFullName}}
+                        </div>
+                        <div class="h-[40px] w-full px-[10px] py-[8px] text-[#82869E]">{{slot.ownerPhone}}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full border flex items-center">
+                <div class="w-[30%] flex flex-col">
+                    <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Tên sân</div>
+                    <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657] font-medium">
+                        {{slot.facilityName}}
+                    </div>
+                </div>
+                <div class="w-[15%] flex flex-col">
+                    <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Ngày đặt</div>
+                    <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+                        {{ slot.startDate | date:'dd/MM/yyyy'}}
+                    </div>
+                </div>
+                <div class="w-[15%] flex flex-col">
+                    <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Khung giờ</div>
+                    <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+                        {{ slot.startTime | date:'HH:mm' }} - {{ slot.endTime | date:'HH:mm' }}
+                    </div>
+                </div>
+                <div class="w-[20%] flex flex-col">
+                    <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Giá cuối</div>
+                    <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">{{slot.finalPrice}}</div>
+                </div>
+                <div class="w-[20%] flex flex-col">
+                    <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Cọc (30% giá sân)</div>
+                    <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">{{slot.finalPrice* 0.3}} (VND)</div>
+                </div>
+            </div>
+            <div class="w-full flex flex-col border">
+                <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Địa chỉ</div>
+                <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+                    {{slot.facilityAddress}}
+                </div>
+            </div>
+            <div class="w-full flex items-center gap-[10px] border">
+                <div class="w-[50%] flex flex-col border">
+                    <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Mã QR thanh toán</div>
+                    <div class="flex flex-col items-center justify-center w-full h-[300px] p-4">
+                        <div class="flex flex-col items-center">
+                            <img [src]="slot.priceImageUrl" alt="QR Code" class="object-contain max-w-[200px] max-h-[200px] mb-2"/>
+                            <p class="text-sm text-gray-600 mt-2">Quét mã QR để thanh toán tiền cọc</p>
+                            <p class="text-sm font-medium text-green-600 mt-1">{{slot.finalPrice * 0.3}} VND</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[50%] flex flex-col border">
+                    <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">
+                        Ảnh bill thanh toán <span class="text-red-500">*</span>
+                    </div>
+                    <div class="flex flex-col items-center justify-center w-full h-[300px] p-4">
+                        <div *ngIf="!paymentImage" class="flex flex-col items-center justify-center h-full w-full">
+                            <div 
+                                class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-blue-500 transition-colors w-full h-full flex flex-col items-center justify-center"
+                                (click)="fileInput.click()"
+                            >
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-500">Nhấp để tải lên ảnh bill thanh toán</p>
+                                <p class="text-xs text-gray-400 mt-1">Hỗ trợ: JPG, PNG, JPEG</p>
+                            </div>
+                            <input 
+                                #fileInput 
+                                type="file" 
+                                accept="image/*" 
+                                class="hidden" 
+                                (change)="onFileSelected($event)"
+                            />
+                        </div>
+                        <div *ngIf="paymentImage" class="relative h-full w-full flex items-center justify-center">
+                            <img [src]="paymentImage" alt="Payment Bill" class="object-contain max-h-[250px] max-w-full rounded"/>
+                            <button 
+                                class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md"
+                                (click)="removeImage()"
+                            >
+                                <i class="fa-solid fa-times text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full flex flex-col border">
+                <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Ghi chú</div>
+                <textarea
+                    id="description" 
+                    formControlName="description"
+                    placeholder="Nhập ghi chú"
+                    class="w-full outline-none px-[10px] py-[8px]"
+                    rows="3"
+              ></textarea>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template #modalFooter>
+        <div class="flex justify-center gap-9">
+            <button class="px-5 py-2 bg-[#969696] text-[#fff] font-medium rounded-lg" nz-button nzType="default" (click)="handleCancel()">Hủy</button>
+            <button nz-button nzType="primary"
+            class="!bg-[#14b82e] px-5 py-2 text-[#fff] font-medium rounded-lg"
+            [disabled]="isLoading"
+             (click)="handleOk()">
+                 <ng-container *ngIf="!isLoading; else loadingTemplate">
+                     Đồng ý
+                 </ng-container>
+                 <ng-template #loadingTemplate>
+                     <i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang xử lý...
+                 </ng-template>
+             </button>
+        </div>
+    </ng-template>
+</nz-modal>
+
+
+<!-- VNPay Payment Modal -->
+<nz-modal
+    [(nzVisible)]="isVNPayModalVisible"
+    nzTitle="Thanh toán qua VNPay"
+    nzCentered
+    [nzFooter]="vnpayFooter"
+    (nzOnCancel)="handleVNPayCancel()"
+    nzWidth="600px"
+    class="rounded-[20px]"
+>
+    <ng-container *nzModalContent>
+        <div class="flex flex-col items-center p-4">
+            <img src="../../../../../../assets/img/vnpayBank.png" alt="VNPay Logo" class="h-16 mb-4">
+            <div class="text-center mb-4">
+                <h3 class="text-lg font-semibold">Quét mã QR để thanh toán</h3>
+                <p class="text-gray-500">Sử dụng ứng dụng ngân hàng hoặc ví điện tử để quét mã</p>
+            </div>
+            <div class="border p-4 rounded-lg mb-4">
+                <!-- Placeholder for QR code - in a real app, this would be dynamically generated -->
+                <img src="../../../../../../assets/img/QRVnpay.jpg" alt="QR Code" class="h-48 w-48 object-cover">
+            </div>
+            <div class="w-full border-t pt-4">
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-600">Số tiền:</span>
+                    <span class="font-semibold">30.000 VND</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-600">Mã đơn hàng:</span>
+                    <span class="font-semibold">#40309</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Thời gian:</span>
+                    <span class="font-semibold">20/04/2025</span>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-template #vnpayFooter>
+        <div class="flex justify-center gap-4">
+            <button nz-button nzType="default" (click)="handleVNPayCancel()" class="px-5 py-2 bg-[#969696] text-white font-medium rounded-lg">
+                Hủy
+            </button>
+            <button nz-button nzType="primary" class="!bg-[#14b82e] px-5 py-2 text-white font-medium rounded-lg">
+                Xác nhận đã thanh toán
+            </button>
+        </div>
+    </ng-template>
+</nz-modal>

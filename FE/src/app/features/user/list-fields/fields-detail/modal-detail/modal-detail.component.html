@@ -1,0 +1,100 @@
+<nz-modal nzWidth="950px" [(nzVisible)]="isVisibleDetail" nzCentered [nzContent]="modalContent"
+  [nzFooter]="modalFooter" (nzOnCancel)="handleCancel()" class="rounded-xl">
+
+  <ng-template #modalContent>
+    <div class="flex flex-col gap-[10px] w-full">
+      <div class="text-center !text-[20px] font-semibold">Thông tin lịch đã đặt</div>
+
+      <!-- Thông tin người đặt và chủ sân -->
+      <div class="flex w-full gap-[10px]">
+        <!-- Người đặt -->
+        <div class="w-[50%] flex flex-col border">
+          <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Khách hàng</div>
+          <div class="flex items-center w-full">
+            <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657] font-medium">
+              {{ slot.customerFullName || 'Ẩn danh' }}
+            </div>
+            <div class="h-[40px] w-full px-[10px] py-[8px] text-[#82869E]">
+              {{ slot.customerPhone || '---' }}
+            </div>
+          </div>
+          <div class="flex items-center w-full">
+            <div class="h-[40px] w-full px-[10px] py-[8px] text-[#434657]">
+              {{ slot.customerEmail || '---' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Chủ sân -->
+        <div class="w-[50%] flex flex-col border">
+          <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Chủ sân</div>
+          <div class="flex items-center w-full">
+            <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657] font-medium">
+              {{ slot.ownerFullName || '---' }}
+            </div>
+            <div class="h-[40px] w-full px-[10px] py-[8px] text-[#82869E]">
+              {{ slot.ownerPhone || '---' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thông tin lịch -->
+      <div class="w-full border flex items-center">
+        <div class="w-[30%] flex flex-col">
+          <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Tên sân</div>
+          <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657] font-medium">
+            {{ detailInfo.name }}
+          </div>
+        </div>
+        <div class="w-[15%] flex flex-col">
+          <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Ngày đặt</div>
+          <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+            {{ slot.date }}
+          </div>
+        </div>
+        <div class="w-[15%] flex flex-col">
+          <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Khung giờ</div>
+          <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+            {{ slot.startTime | date: 'HH:mm' }} - {{ slot.endTime | date: 'HH:mm' }}
+          </div>
+        </div>
+        <div class="w-[20%] flex flex-col">
+          <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Giá sân</div>
+          <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+            {{ slot.finalPrice | number:'1.0-0' }} (VND)
+          </div>
+        </div>
+        <div class="w-[20%] flex flex-col">
+          <div class="h-[40px] bg-[#F8F8FC] text-[#82869E] p-[10px]">Đặt cọc</div>
+          <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-green-500">
+            {{ slot.deposit | number:'1.0-0' }} (VND)
+          </div>
+        </div>
+      </div>
+
+      <!-- Địa chỉ -->
+      <div class="w-full flex flex-col border">
+        <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Địa chỉ</div>
+        <div class="h-[40px] w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+          {{ detailInfo.address }}
+        </div>
+      </div>
+
+      <!-- Ghi chú -->
+      <div class="w-full flex flex-col border">
+        <div class="h-[40px] uppercase bg-[#F8F8FC] text-[#82869E] p-[10px]">Ghi chú</div>
+        <div class="w-full px-[10px] py-[8px] text-[15px] text-[#434657]">
+          {{ slot.note || 'Không có ghi chú.' }}
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #modalFooter>
+    <div class="flex justify-center gap-9">
+      <button class="px-6 py-2 w-[120px] bg-[#969696] text-[#fff] font-medium rounded-lg"
+        nz-button nzType="default" (click)="handleCancel()">Quay lại</button>
+    </div>
+  </ng-template>
+</nz-modal>
